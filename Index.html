@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أهم 48 سؤالاً نظرياً في الاقتصاد الهندسي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mut:#667085;--bd:#d9dee7;--ok:#16a34a;--okb:#dcfce7;--no:#dc2626;--nob:#fee2e2;--ac:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#18202b;--tx:#e8edf4;--mut:#93a0b2;--bd:#2b3646;--okb:#12351f;--nob:#3b1717;--ac:#60a5fa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.5}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px}
+h1{font-size:17px;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.stats div{background:var(--bg);border-radius:8px;padding:5px 2px;font-size:12px;color:var(--mut)}
+.stats b{display:block;font-size:17px;color:var(--tx)}
+#c b{color:var(--ok)}#w b{color:var(--no)}
+.bar{height:6px;background:var(--bd);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:14px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.qt{direction:ltr;text-align:left;font-weight:600;margin-bottom:10px}
+.qt span{color:var(--ac);margin-right:6px}
+.o{direction:ltr;text-align:left;display:block;width:100%;margin:6px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--ac)}
+.o:disabled{cursor:default}
+.o.ok{background:var(--okb);border-color:var(--ok)}
+.o.no{background:var(--nob);border-color:var(--no)}
+.fb{margin-top:10px;padding:10px;border-radius:9px;font-size:14px;display:none}
+.fb.ok{display:block;background:var(--okb);color:var(--ok)}
+.fb.no{display:block;background:var(--nob);color:var(--no)}
+.fb div{margin-top:6px;color:var(--tx)}.fb .en{direction:ltr;text-align:left;font-weight:600}.fb .lb{color:inherit;font-weight:700;margin-top:10px}
+.btns{display:flex;gap:8px;justify-content:center;margin:10px 0 40px}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:9px;padding:10px 16px;font:inherit;cursor:pointer}
+#res{display:none;text-align:center;font-size:18px;font-weight:700;padding:14px;margin-bottom:14px;background:var(--card);border:1px solid var(--bd);border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>أهم 48 سؤالاً نظرياً في الاقتصاد الهندسي</h1>
+<div class="stats">
+<div>الأسئلة<b id="t">0</b></div><div>تمت الإجابة<b id="a">0</b></div>
+<div id="c">صحيحة<b>0</b></div><div id="w">خاطئة<b>0</b></div><div>النسبة<b id="p">0%</b></div>
+</div>
+<div class="bar"><i id="bar"></i></div>
+</header>
+<main>
+<div id="res"></div>
+<div id="list"></div>
+<div class="btns"><button class="b" onclick="start(false)">إعادة الاختبار</button><button class="b" onclick="start(true)">خلط ترتيب الأسئلة</button></div>
+</main>
+<script>
+// [رقم, السؤال, الإجابة الصحيحة (أولاً)، ثم الخيارات الخاطئة]
+const D=[
+[1,"In the factor notation (F/P,i,n), what do (i) and (n) represent?","The interest rate per period and the number of interest periods.","The initial investment and the number of payments.","The annual cash flow and the project’s net income.","The cash-flow growth rate and the future amount."],
+[2,"Which statement best explains the time value of money?","Money available today can earn interest and therefore has a different economic value from the same amount received later.","Equal amounts of money always have the same economic value regardless of when they occur.","Future money is always worth more than present money, regardless of the interest rate.","The timing of cash flows does not affect an investment’s economic value."],
+[3,"What does the factor notation (P/A,i,n) mean?","Find a present amount (P) given a uniform annual amount (A).","Find a future amount (F) given a present amount (P).","Find a uniform annual amount (A) given a present amount (P).","Find a present amount (P) given a future amount (F)."],
+[4,"Which cash-flow sequence represents a uniform base amount plus a positive arithmetic gradient?","Annual maintenance costs of $3,000, $3,450, $3,900, and $4,350.","Annual maintenance costs of $3,000, $3,600, $4,320, and $5,184.","Annual maintenance costs of $3,000, $3,000, $3,000, and $3,000.","Annual maintenance costs of $3,000, $3,700, $3,400, and $4,600."],
+[5,"Which statement correctly describes compound interest?","Interest is calculated on the original principal and accumulated interest from previous periods.","Interest is calculated only on the original principal in every period.","Interest is calculated only on previously earned interest.","Interest is calculated by dividing the principal by the number of periods."],
+[6,"When using the standard uniform-series present-worth factor (P/A,i,n), when does the first payment occur relative to the present-worth date?","One interest period after the present-worth date.","One interest period before the present-worth date.","On the present-worth date.","Two interest periods after the present-worth date."],
+[7,"A machine shop borrows an amount (P) today to purchase a CNC machine and repays it through equal annual payments (A) over n years at an annual interest rate (i). Which expression determines the annual payment?","A = P(A/P,i,n)","A = P(P/A,i,n)","A = P(F/P,i,n)","A = P(P/F,i,n)"],
+[8,"Which statement correctly describes a geometric cash-flow gradient?","Cash flows increase or decrease by a constant percentage each period.","Cash flows increase or decrease by a constant monetary amount each period.","Cash flows remain equal throughout the study period.","Cash flows occur only at the beginning and end of the study period."],
+[9,"For a fixed positive future amount and a fixed number of periods, what happens to its present worth when the interest rate increases?","The present worth decreases.","The present worth increases.","The present worth remains unchanged.","The present worth becomes equal to the future amount."],
+[10,"A laboratory needs $50,000 at the end of year 5 to purchase new testing equipment. It will make equal deposits at the end of each year into an account earning an annual interest rate (i). Which expression determines the required annual deposit?","A = 50000(A/F,i,5)","A = 50000(A/P,i,5)","A = 50000(F/A,i,5)","A = 50000(P/F,i,5)"],
+[11,"What does the factor notation (A/F,i,n) determine?","The equal periodic deposit required to accumulate a future amount.","The present amount equivalent to a future amount.","The future amount accumulated from a present investment.","The equal periodic payment required to recover a present investment."],
+[12,"From a company’s perspective, which transaction is a cash outflow?","Purchasing production equipment.","Receiving revenue from product sales.","Receiving the proceeds of a bank loan.","Selling used equipment."],
+[13,"Two cash-flow alternatives are economically equivalent at a specified interest rate when they:","Have the same worth when evaluated at a common point in time.","Have the same number of payments.","Have equal total cash flows before accounting for interest.","Have payments occurring on identical dates."],
+[14,"On a standard cash-flow diagram, what does time zero normally represent?","The beginning of the study period.","The date of the final cash flow.","The end of the first interest period.","The date when interest stops accumulating."],
+[15,"For a fixed positive present investment and a fixed positive interest rate, what happens to the future worth as the number of interest periods increases?","It increases because interest accumulates over more periods.","It decreases because the investment is spread over more periods.","It remains constant because the initial investment is unchanged.","It becomes equal to the interest earned in the first period."],
+[16,"Which statement best defines engineering economy?","Formulating, estimating, and evaluating the expected economic outcomes of alternatives designed to accomplish a defined purpose.","Calculating only the manufacturing cost of a product after the design stage is complete.","Selecting the alternative with the lowest initial investment cost.","Recording the historical expenses of a project for accounting purposes."],
+[17,"Which of the following correctly describes interest?","The difference between the ending amount and the original principal.","The total amount of money borrowed at the start of a loan.","A fixed fee charged only when a loan is repaid late.","The percentage of the principal paid per period."],
+[18,"What does the interest rate represent?","The interest paid over a time period expressed as a percentage of the principal.","The total interest paid over the whole life of the project.","The ratio of the future amount to the number of periods.","The difference between the present worth and the future worth."],
+[19,"The rate of return is best described as:","The percentage of interest earned over a period relative to the original investment.","The total cash inflow divided by the number of years.","The interest rate charged by a bank on a loan.","The percentage of the original investment recovered at the end of the project."],
+[20,"Which statement correctly describes simple interest?","Interest is calculated only on the principal.","Interest is calculated on the principal plus accumulated interest.","Interest is calculated only on the accumulated interest.","Interest decreases each period because the principal is reduced."],
+[21,"From a company’s perspective, which of the following is a cash inflow?","Annual savings generated by a new energy-recovery system.","Paying taxes on annual profit.","Paying wages to production workers.","Purchasing new production equipment."],
+[22,"What is the Minimum Attractive Rate of Return (MARR)?","The minimum acceptable rate of return used to evaluate and select investment alternatives.","The highest interest rate a bank is allowed to charge.","The average rate of return earned by all projects in the company.","The interest rate that makes the present worth of a project equal to zero."],
+[23,"Which of the following is another name for MARR?","Hurdle rate","Nominal rate","Effective rate","Inflation rate"],
+[24,"In engineering economy symbols, what does (A) represent?","The uniform series amount","The accumulated interest","The arithmetic gradient","The annual interest rate"],
+[25,"The single payment factors are used to relate:","A present amount (P) and a future amount (F).","A uniform series amount (A) and a gradient amount (G).","A present amount (P) and a uniform series amount (A).","A future amount (F) and a uniform series amount (A)."],
+[26,"Which of the following describes a uniform series?","A series of equal cash flows occurring at consecutive periods.","A series of cash flows that increase by a constant percentage each period.","A series of cash flows that increase by a constant amount each period.","A single cash flow occurring at the end of the study period."],
+[27,"According to the lecture, when do the terms “nominal” and “effective” interest rates enter into consideration?","When the interest period is less than one year.","When the interest period is more than one year.","When the interest is calculated only on the principal.","When the cash flows are uniform."],
+[28,"What is the compounding period (CP)?","The shortest time unit over which interest is charged or earned.","The length of time between cash flows.","The number of times compounding occurs within the interest period.","The total number of periods between P and F."],
+[29,"A nominal interest rate (r) is obtained by:","Multiplying the interest rate per period by the number of compounding periods.","Dividing the interest rate per period by the number of compounding periods.","Taking the difference between the ending and the starting amounts.","Adding the interest rate per period to the inflation rate."],
+[30,"A bank states: “i = 10% per year, compounded semiannually”. How should this rate be classified?","Nominal, because the compounding period is different from the interest period.","Effective, because the interest period is one year.","Effective, because the rate is stated per year.","Nominal, because the compounding period is the same as the interest period."],
+[31,"For single amounts, which pair of restrictions must be satisfied when selecting i and n?","i must be effective, and the time units of n must be the same as those of i.","i must be nominal, and n must be in years.","i must be nominal, and the time units of n must be the same as those of i.","i must be effective, and n must always be in compounding periods only."],
+[32,"For a series with PP < CP and no interperiod interest, how are the cash flows treated?","Positive cash flows are moved to the beginning of the interest period, and negative cash flows to the end of the interest period.","Positive cash flows are moved to the end of the interest period, and negative cash flows to the beginning of the interest period.","All cash flows are moved to the end of the interest period.","The cash flows are not moved, and the nominal rate is used directly."],
+[33,"Which statement correctly describes mutually exclusive (ME) alternatives?","Only one can be selected, and the alternatives compete against each other.","More than one can be selected, and each competes only against Do Nothing.","All of them must be selected if their present worth is positive.","They always have equal lives and equal costs."],
+[34,"In a cost (service) alternative, the cash flow estimates include:","Only costs, where revenues and savings are assumed equal for all alternatives.","Costs and revenues, where revenues differ among alternatives.","Only revenues, where costs are assumed equal.","Only salvage values."],
+[35,"In present worth analysis, all cash flows are converted to present worth using:","The MARR.","The inflation rate.","The nominal interest rate only.","The rate of return of the Do Nothing alternative."],
+[36,"For a set of independent projects evaluated by present worth, which projects should be selected?","All projects with PW > 0.","Only the project with the numerically largest PW.","Only the project with the smallest first cost.","All projects with PW < 0."],
+[37,"When comparing mutually exclusive alternatives using present worth, which one is selected?","The one with the numerically largest PW.","The one with the lowest first cost.","The one with the shortest life.","The one with the largest salvage value."],
+[38,"When comparing different-life alternatives using PW analysis, the alternatives must be compared:","For equal service, meaning they must end at the same time.","Over their own lives, without any adjustment.","Using only their first costs.","Using nominal interest rates only."],
+[39,"Which is an assumption of the least common multiple (LCM) approach?","The selected alternative can be repeated over each life cycle of the LCM in exactly the same manner.","The service is needed for less than the LCM of the lives.","Cash flow estimates change randomly between life cycles.","Cash flows after the LCM are the only ones considered."],
+[40,"When a study period is specified for PW evaluation, how are cash flows after the study period treated, and what is the salvage value?","They are ignored, and salvage value is the estimated market value at the end of the study period.","They are included, and salvage value is the original cost.","They are ignored, and salvage value is always zero.","They are included, and salvage value is the estimated market value at the end of the project’s life."],
+[41,"What does capitalized cost (CC) represent?","The present worth of a project with a very long (infinite) life.","The future worth of a project with a very short life.","The annual worth of a project over one life cycle.","The total first cost of a project only."],
+[42,"A person wants to withdraw $50,000 per year forever from an account earning 10% per year. What is the required capital?","$500,000","$50,000","$55,000","$450,000"],
+[43,"Which of the following is an advantage of annual worth (AW) analysis?","AW is calculated for only one life cycle of each alternative.","AW must be calculated over the LCM of the alternatives’ lives.","AW can only be used for independent projects.","AW ignores the MARR."],
+[44,"What does capital recovery (CR) represent?","The equivalent annual amount an asset must earn to just recover its first cost and a stated rate of return over its expected life.","The annual operating cost of an asset.","The total present worth of all costs over the LCM.","The salvage value of an asset at the end of its life."],
+[45,"Which expression correctly gives the annual worth (AW) of an alternative?","AW = CR + A, where A is the annual operating cost.","AW = CR − A, where A is the annual operating cost.","AW = P(A/P,i,n) only, without salvage value.","AW = CR × A"],
+[46,"When comparing two or more mutually exclusive alternatives by annual worth, which one is selected?","The one with the numerically largest AW (less negative or more positive).","The one with the shortest life.","The one with the largest first cost.","The one with the smallest numerical AW, regardless of sign."],
+[47,"For an alternative with an infinite (perpetual) life, the annual worth of the initial investment P is calculated using:","A = P(i)","A = P(A/F,i,n)","A = P/i","A = P(F/P,i,n)"],
+[48,"Which statement best describes life-cycle cost (LCC) analysis?","It includes all costs over the entire life span, from concept to disposal.","It includes only the acquisition cost of an asset.","It includes only operating and maintenance costs.","It is used only when the asset has no salvage value."]
+];
+// [ترجمة الخيار الصحيح، شرح الإجابة]
+const AR=[
+["سعر الفائدة لكل فترة وعدد فترات الفائدة.","في العامل (F/P,i,n) يمثّل i سعر الفائدة لكل فترة، ويمثّل n عدد الفترات. وهذا العامل يحوّل مبلغاً حاضراً P إلى مبلغ مستقبلي F."],
+["النقود المتاحة اليوم يمكنها كسب فائدة، لذلك تختلف قيمتها الاقتصادية عن المبلغ نفسه عند استلامه لاحقاً.","القيمة الزمنية للنقود تعني أن توقيت التدفق النقدي يؤثر في قيمته، لأن المال يمكن استثماره وكسب فائدة. أما الخيارات الأخرى فتتجاهل أثر الزمن أو تبالغ فيه."],
+["إيجاد مبلغ حاضر (P) إذا عُلم مبلغ سنوي منتظم (A).","العامل (P/A,i,n) يحوّل سلسلة دفعات متساوية إلى قيمة حاضرة مكافئة، ويُقرأ «P معطى A»."],
+["تكاليف صيانة سنوية: 3,000 ثم 3,450 ثم 3,900 ثم 4,350 دولار.","التدرج الحسابي يعني زيادة بمقدار ثابت كل سنة، وهنا الزيادة 450 دولاراً كل سنة (G = 450). أما 3,600 و4,320 و5,184 فتزداد بنسبة ثابتة 20%، وهذا تدرج هندسي."],
+["تُحسب الفائدة على أصل المبلغ والفائدة المتراكمة من الفترات السابقة.","الفائدة المركبة هي «فائدة على الفائدة». بعكس الفائدة البسيطة التي تُحسب على أصل المبلغ فقط."],
+["بعد فترة فائدة واحدة من تاريخ القيمة الحاضرة.","في العامل القياسي P/A تقع أول دفعة في نهاية الفترة الأولى، أي بعد فترة واحدة من الزمن 0 (دفعات نهاية الفترة)."],
+["A = P(A/P,i,n)","لتحويل قرض حاضر P إلى دفعات سنوية متساوية A نستخدم عامل استرداد رأس المال (A/P,i,n)."],
+["تزيد أو تنقص التدفقات النقدية بنسبة مئوية ثابتة كل فترة.","التدرج الهندسي يتغير بنسبة ثابتة، بعكس التدرج الحسابي الذي يتغير بمبلغ ثابت."],
+["تنقص القيمة الحاضرة.","القيمة الحاضرة تساوي F/(1+i)^n. فكلما زاد سعر الفائدة كبر المقام وقلّت القيمة الحاضرة."],
+["A = 50000(A/F,i,5)","لتجميع مبلغ مستقبلي F عن طريق إيداعات سنوية متساوية نستخدم العامل (A/F,i,n)، أي A معطى F."],
+["الإيداع الدوري المتساوي المطلوب لتجميع مبلغ مستقبلي.","العامل (A/F,i,n) هو عامل صندوق الإطفاء (sinking fund)، ويعطي الدفعة السنوية التي تتجمع إلى مبلغ F محدد."],
+["شراء معدات الإنتاج.","الشراء مصروف يخرج من الشركة، فهو تدفق نقدي خارج. أما إيرادات المبيعات وحصيلة القرض وبيع المعدات المستعملة فتدخل إلى الشركة."],
+["لهما القيمة نفسها عند تقييمهما في نقطة زمنية مشتركة.","التكافؤ الاقتصادي يجمع سعر الفائدة والقيمة الزمنية للنقود. نحوّل البديلين إلى نقطة زمنية واحدة، فإذا تساوت قيمتاهما فهما متكافئان."],
+["بداية فترة الدراسة.","الزمن صفر هو نقطة البداية (الحاضر) في مخطط التدفق النقدي، ونهاية الفترة الأولى هي الزمن 1."],
+["تزيد لأن الفائدة تتراكم عبر فترات أكثر.","القيمة المستقبلية F = P(1+i)^n. وعندما يزيد n مع فائدة موجبة تزيد القيمة المستقبلية."],
+["صياغة النتائج الاقتصادية المتوقعة للبدائل وتقديرها وتقييمها لتحقيق غرض محدد.","هذا هو تعريف الاقتصاد الهندسي: تحليل البدائل اقتصادياً لاختيار الأفضل لتحقيق هدف معيّن، وليس مجرد محاسبة أو حساب تكلفة."],
+["الفرق بين المبلغ النهائي وأصل المبلغ.","الفائدة هي مظهر القيمة الزمنية للنقود: ما يُدفع مقابل استخدام مال الغير، أو الفرق بين المبلغ النهائي والمبلغ الأصلي."],
+["الفائدة المدفوعة خلال فترة زمنية مُعبَّراً عنها كنسبة مئوية من أصل المبلغ.","سعر الفائدة هو نسبة، أما الفائدة نفسها فهي مبلغ. والنسبة تُحسب بالنسبة إلى أصل المبلغ."],
+["النسبة المئوية للفائدة المكتسبة خلال فترة بالنسبة إلى الاستثمار الأصلي.","معدل العائد يُقاس على الاستثمار الأصلي، ويعبّر عن ربحية الاستثمار."],
+["تُحسب الفائدة على أصل المبلغ فقط.","الفائدة البسيطة لا تُحسب على الفائدة المتراكمة، وبذلك تكون ثابتة كل فترة."],
+["وفورات سنوية يحققها نظام جديد لاسترداد الطاقة.","الإيرادات والوفورات تدخل النظام (إشارة موجبة)، أما الضرائب والأجور وشراء المعدات فتخرج منه (إشارة سالبة)."],
+["الحد الأدنى لمعدل العائد المقبول المستخدم لتقييم البدائل الاستثمارية واختيارها.","MARR هو معدل العتبة؛ فلا يُقبل مشروع عائده أقل منه."],
+["معدل العتبة (Hurdle rate)","يُسمى MARR أيضاً hurdle rate أو cutoff rate."],
+["مبلغ السلسلة المنتظمة (الدفعة السنوية المتساوية).","الرمز A هو الدفعة المتساوية في كل فترة. أما P فالقيمة الحاضرة، وF القيمة المستقبلية، وi سعر الفائدة، وn عدد الفترات."],
+["مبلغ حاضر (P) ومبلغ مستقبلي (F).","عوامل الدفعة الواحدة (F/P و P/F) تربط بين P و F فقط، أما السلاسل المنتظمة فتتضمن A."],
+["سلسلة من التدفقات النقدية المتساوية في فترات متتالية.","السلسلة المنتظمة (uniform series) دفعات متساوية متتالية. أما الزيادة بمبلغ ثابت فتدرج حسابي، وبنسبة ثابتة فتدرج هندسي."],
+["عندما تكون فترة الفائدة أقل من سنة.","مصطلحا «اسمي» و«فعّال» يظهران عندما تكون فترة الفائدة أقل من سنة، مثل الفائدة الشهرية."],
+["أقصر وحدة زمنية تُحسب أو تُكتسب عليها الفائدة.","مثال: 10% سنوياً مركبة شهرياً، ففترة التركيب شهر. أما «عدد مرات التركيب» فهو التكرار m، و«الزمن بين التدفقات» هو فترة الدفع PP."],
+["بضرب سعر الفائدة لكل فترة في عدد فترات التركيب.","مثال: 1% شهرياً × 12 شهراً = 12% سنوياً اسمياً. والمعدل الاسمي في حقيقته فائدة بسيطة."],
+["اسمي، لأن فترة التركيب تختلف عن فترة الفائدة.","عند ذكر فترة تركيب تختلف عن فترة الفائدة يكون المعدل اسمياً، ثم نحوّله إلى فعّال بالصيغة i = (1 + r/m)^m − 1."],
+["يجب أن يكون i فعّالاً، وأن تكون وحدات الزمن في n نفسها وحدات i.","مثال: إذا كان i لكل ربع سنة فإن n هو عدد الأرباع بين P و F."],
+["تُنقل التدفقات الموجبة إلى بداية فترة الفائدة، والسالبة إلى نهايتها.","هذه هي الحالة الوحيدة التي يتغير فيها مخطط التدفق النقدي نفسه، وذلك عندما PP < CP ولا توجد فائدة بين الفترات."],
+["يمكن اختيار بديل واحد فقط، وتتنافس البدائل فيما بينها.","البدائل المتنافية (ME) يُختار منها واحد فقط. أما المشاريع المستقلة فيمكن اختيار أكثر من مشروع منها، وتنافس خيار «لا شيء» (DN) فقط."],
+["تكاليف فقط، مع افتراض تساوي الإيرادات والوفورات في كل البدائل.","تُسمى بدائل التكلفة أيضاً بدائل الخدمة (service alternatives)، لأن المقارنة تكون بين التكاليف فقط."],
+["معدل MARR.","في تحليل القيمة الحاضرة تُحوَّل كل التدفقات إلى قيمة حاضرة باستخدام MARR."],
+["كل المشاريع التي قيمتها الحاضرة PW > 0.","في المشاريع المستقلة تُقبل كل المشاريع التي PW > 0، لأن كل مشروع يُقارن بـ «لا شيء» فقط."],
+["البديل ذو أكبر قيمة حاضرة عددياً.","أكبر PW عددياً يعني الأقل سالبية أو الأكثر موجبية، أي الأفضل اقتصادياً."],
+["لخدمة متساوية، أي أن تنتهي في الوقت نفسه.","يجب أن تكون المقارنة لخدمة متساوية، وتتحقق بطريقة المضاعف المشترك الأصغر (LCM) أو بفترة دراسة محددة."],
+["يمكن تكرار البديل المختار في كل دورة حياة من LCM بالطريقة نفسها تماماً.","من افتراضات LCM أيضاً أن الخدمة مطلوبة طوال LCM أو أكثر، وأن التدفقات النقدية تتكرر نفسها في كل دورة."],
+["تُهمل، وقيمة الإنقاذ هي القيمة السوقية المقدرة في نهاية فترة الدراسة.","عند تحديد فترة دراسة تُهمل كل التدفقات بعدها، وتُقدَّر قيمة الإنقاذ بالقيمة السوقية عند نهاية فترة الدراسة."],
+["القيمة الحاضرة لمشروع ذي عمر طويل جداً (لا نهائي).","التكلفة الرأسمالية CC هي PW عندما n تؤول إلى ما لا نهاية، وتساوي CC = P = A/i."],
+["$500,000","رأس المال المطلوب P = A/i = 50,000/0.10 = 500,000 دولار."],
+["تُحسب AW لدورة حياة واحدة فقط لكل بديل.","لأن AW لدورة واحدة تساوي AW لكل الدورات، فلا حاجة إلى استخدام LCM عند الاختلاف في الأعمار."],
+["المبلغ السنوي المكافئ الذي يجب أن يكسبه الأصل ليسترد تكلفته الأولى ومعدل العائد المحدد خلال عمره المتوقع.","CR = −P(A/P,i,n) + S(A/F,i,n)، وتؤخذ قيمة الإنقاذ في الحسبان، ولا تدخل فيه تكلفة التشغيل السنوية."],
+["AW = CR + A، حيث A هي تكلفة التشغيل السنوية.","القيمة السنوية AW = CR + A. مثال المحاضرة: −6532 − 8000 = −14,532 دولار."],
+["البديل ذو أكبر قيمة سنوية AW عددياً (الأقل سالبية أو الأكثر موجبية).","أكبر AW عددياً يعني تكلفة سنوية أقل في بدائل التكلفة، وصافي تدفق أكبر في بدائل الإيراد."],
+["A = P(i)","في البدائل ذات العمر اللانهائي تساوي القيمة السنوية للاستثمار الأولي الفائدة عليه: A = Pi."],
+["يشمل كل التكاليف خلال كامل العمر، من الفكرة حتى التخلص.","تحليل تكلفة دورة الحياة (LCC) يشمل مراحل الاقتناء والتشغيل والإخراج من الخدمة، وهو أنسب عندما تكون نسبة كبيرة من التكاليف تشغيلاً وصيانة."]
+];
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let ans,cor,wr;
+function upd(){
+  const n=D.length,a=cor+wr;
+  $("t").textContent=n;$("a").textContent=a;
+  $("c").querySelector("b").textContent=cor;$("w").querySelector("b").textContent=wr;
+  $("p").textContent=a?Math.round(cor/a*100)+"%":"0%";
+  $("bar").style.width=(a/n*100)+"%";
+  const r=$("res");
+  if(a===n){r.style.display="block";r.textContent="النتيجة النهائية: "+cor+" من "+n+" ("+Math.round(cor/n*100)+"%)"}else r.style.display="none";
+}
+function start(order){
+  cor=wr=0;
+  const qs=order?shuf(D):D;
+  const list=$("list");list.innerHTML="";
+  qs.forEach(d=>{
+    const right=d[2],opts=shuf(d.slice(2));
+    const q=document.createElement("div");q.className="q";
+    const t=document.createElement("div");t.className="qt";
+    t.innerHTML="<span>"+d[0]+".</span>";t.appendChild(document.createTextNode(d[1]));
+    q.appendChild(t);
+    const fb=document.createElement("div");fb.className="fb";
+    const bs=opts.map(o=>{
+      const b=document.createElement("button");b.className="o";b.textContent=o;
+      b.onclick=()=>{
+        bs.forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add("ok")});
+        const ok=o===right;
+        if(ok)cor++;else{wr++;b.classList.add("no")}
+        fb.className="fb "+(ok?"ok":"no");fb.innerHTML="";
+        const h=document.createElement("b");h.textContent=ok?"✓ إجابة صحيحة":"✗ إجابة خاطئة";fb.appendChild(h);
+        const a=AR[d[0]-1];
+        [["lb","الخيار الصحيح:"],["en",right],["lb","الترجمة:"],["",a[0]],["lb","الشرح:"],["",a[1]]].forEach(x=>{
+          const e=document.createElement("div");e.className=x[0];e.textContent=x[1];fb.appendChild(e)});
+        upd();
+      };
+      q.appendChild(b);return b;
+    });
+    q.appendChild(fb);list.appendChild(q);
+  });
+  upd();window.scrollTo(0,0);
+}
+start(false);
+</script>
+</body>
+</html>
